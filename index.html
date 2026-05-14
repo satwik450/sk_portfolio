@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SK Portfolio | Software Developer</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --panel: rgba(255, 255, 255, 0.05);
+      --panel-strong: rgba(17, 24, 39, 0.95);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --shadow: 0 30px 90px rgba(7, 10, 29, 0.45);
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.15), transparent 28%),
+        linear-gradient(180deg, #050816 0%, #070b1d 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 8, 22, 0.72);
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .brand span {
+      font-size: 1.1rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.25s ease;
+      font-size: 0.98rem;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 8rem 0 5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(3rem, 5vw, 4.75rem);
+      line-height: 0.95;
+      margin-bottom: 1rem;
+    }
+
+    .hero-copy p {
+      max-width: 42rem;
+      margin-bottom: 1.8rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-copy .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1.7rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, border 0.25s ease;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(59, 130, 246, 0.33);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: -20% -20% auto auto;
+      width: 20rem;
+      height: 20rem;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.22), transparent 50%);
+      filter: blur(36px);
+    }
+
+    .stats {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat {
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .stat strong {
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 1.6rem;
+    }
+
+    .card {
+      background: var(--panel-strong);
+      border-radius: 28px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+
+    .card h3 {
+      margin-bottom: 0.85rem;
+      font-size: 1.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.9rem 1rem;
+      border-radius: 18px;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 240px;
+    }
+
+    .project-card span {
+      color: #a5b4fc;
+      font-size: 0.95rem;
+    }
+
+    .project-card h4 {
+      margin: 1rem 0;
+      font-size: 1.25rem;
+    }
+
+    .project-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .testimonial {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--panel);
+      border-radius: 28px;
+      padding: 1.8rem;
+    }
+
+    .testimonial p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 32px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card h3 {
+      margin-bottom: 1rem;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .gradient-circle {
+      position: fixed;
+      right: -6rem;
+      top: 10rem;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.17), transparent 55%);
+      pointer-events: none;
+    }
+
+    .gradient-circle.small {
+      bottom: -5rem;
+      left: -6rem;
+      top: auto;
+      width: 14rem;
+      height: 14rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .mobile-nav a {
+      color: var(--muted);
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid,
+      .projects-grid,
+      .testimonials,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 7rem;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .mobile-nav {
+        display: none;
+      }
+
+      .mobile-nav.show {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero-copy h1 {
+        font-size: 2.9rem;
+      }
+
+      .hero-card {
+        padding: 1.7rem;
+      }
+
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gradient-circle"></div>
+  <div class="gradient-circle small"></div>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#hero"><span>SK</span>Dev</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+    <div class="container mobile-nav" id="mobileNav">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p>👋 Hi, I'm a full-stack software developer building responsive and polished solutions for modern brands.</p>
+          <h1>Industry-level portfolio for modern software engineering.</h1>
+          <p>Designing intuitive interfaces, crafting performant applications, and delivering end-to-end software experiences that scale.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" href="#contact">Hire Me</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Experience highlights</h3>
+          <div class="stats">
+            <div class="stat"><strong>8+</strong><span>Years building software</span></div>
+            <div class="stat"><strong>30+</strong><span>Commercial projects</span></div>
+            <div class="stat"><strong>99%</strong><span>Client satisfaction</span></div>
+          </div>
+          <div class="stats" style="margin-top:1.8rem;">
+            <div class="stat"><strong>Backend</strong><span>Node.js, Python, Java</span></div>
+            <div class="stat"><strong>Frontend</strong><span>React, Vue, HTML5, CSS3</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-heading">
+        <span>About Me</span>
+        <h2>Software Developer with product-focused engineering.</h2>
+        <p>Delivering complete digital experiences with clean architecture, strong UI/UX, and performance-driven code. I love building products that users enjoy and teams trust.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>What I do</h3>
+          <p>Specializing in full-stack development, API design, cloud-native systems, and responsive frontend solutions that adapt to users on every screen.</p>
+          <div class="skill-grid">
+            <span class="skill-pill">💻 Full-Stack Apps</span>
+            <span class="skill-pill">⚡ Performance Optimization</span>
+            <span class="skill-pill">☁️ Cloud Deployment</span>
+            <span class="skill-pill">🔐 Secure Architecture</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Core strengths</h3>
+          <p>Collaborative development, rapid prototyping, automated testing, and production-grade solutions that keep stakeholders aligned and users delighted.</p>
+          <div class="skill-grid">
+            <span class="skill-pill">🧠 Product thinking</span>
+            <span class="skill-pill">📊 Data-driven decisions</span>
+            <span class="skill-pill">🔁 CI / CD workflows</span>
+            <span class="skill-pill">🛠️ Reliable tooling</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-heading">
+        <span>Skills</span>
+        <h2>Technologies and tools I use daily.</h2>
+        <p>A mix of modern frontend, scalable backend, cloud infrastructure, and developer productivity tools for robust software delivery.</p>
+      </div>
+      <div class="skill-grid">
+        <span class="skill-pill">React</span>
+        <span class="skill-pill">TypeScript</span>
+        <span class="skill-pill">Node.js</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">GraphQL</span>
+        <span class="skill-pill">Docker</span>
+        <span class="skill-pill">AWS</span>
+        <span class="skill-pill">Tailwind CSS</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-heading">
+        <span>Projects</span>
+        <h2>Selected work with measurable result.</h2>
+        <p>Each project reflects a strong focus on reliability, design polish, and usability for real users and teams.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card card">
+          <span>Enterprise SaaS</span>
+          <h4>Analytics dashboard for finance teams</h4>
+          <p>Built a responsive analytics platform with real-time reporting, secure authentication, and cross-device performance.</p>
+          <a href="#contact">See details</a>
+        </article>
+        <article class="project-card card">
+          <span>Mobile-first</span>
+          <h4>Consumer marketplace app</h4>
+          <p>Designed and developed a React-based marketplace with seamless checkout and a resilient backend for scaling traffic.</p>
+          <a href="#contact">See details</a>
+        </article>
+        <article class="project-card card">
+          <span>API & Automation</span>
+          <h4>Integration engine for B2B workflows</h4>
+          <p>Delivered a robust API layer, automation orchestration, and error tracking for enterprise workflow sync.</p>
+          <a href="#contact">See details</a>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <span>Testimonials</span>
+        <h2>What clients and teams say.</h2>
+        <p>Trusted by stakeholders and teammates for reliable delivery, clear communication, and craftsmanship in every release.</p>
+      </div>
+      <div class="testimonials">
+        <div class="testimonial">
+          <p>“SK delivered a polished product ahead of schedule. The UI feels premium and the backend handles high traffic smoothly.”</p>
+          <strong>Product Manager, FinTech</strong>
+          <span>Trusted partner for scalable solutions.</span>
+        </div>
+        <div class="testimonial">
+          <p>“A skilled engineer who understands business goals and writes code that's easy to maintain. Their work helped our team move faster.”</p>
+          <strong>Engineering Lead, E-commerce</strong>
+          <span>Reliable collaborator for growth.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-heading">
+        <span>Get in touch</span>
+        <h2>Let's build something impactful together.</h2>
+        <p>If you're looking for a software developer who can handle product design, engineering, and delivery — let's connect.</p>
+      </div>
+      <div class="contact-card">
+        <div>
+          <h3>Ready to launch your next project?</h3>
+          <p>Send a message with your goals, and I’ll follow up with a tailored plan for your software initiative.</p>
+          <div class="contact-links">
+            <a href="mailto:hello@skdev.example">✉️ hello@skdev.example</a>
+            <a href="tel:+919999999999">📞 +91 99999 99999</a>
+            <a href="#hero">🔗 Back to top</a>
+          </div>
+        </div>
+        <div>
+          <h3>Let’s build:</h3>
+          <p>Responsive web apps, modern UI systems, APIs, deployment pipelines, and production-ready cloud services.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 SK Dev. Crafted for modern software teams. 🚀</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const navLinks = document.querySelectorAll('nav a, .mobile-nav a');
+
+    menuToggle.addEventListener('click', () => {
+      mobileNav.classList.toggle('show');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('show');
+      });
+    });
+
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('nav a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navItems.forEach(item => {
+            item.classList.toggle('active', item.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
